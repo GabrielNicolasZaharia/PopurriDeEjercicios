@@ -3,11 +3,31 @@
 
 package ejercicio9Gabriel;
 
-public class Main {
-    static void main(String[] args) {
-        System.out.println("Hola mundo");
+import java.io.File;
 
-        //token
-        //git
+public class Main {
+    public static void main(String[] args) {
+        if (args.length == 0) {
+            System.out.println("Por favor, introduce la ruta del directorio como argumento.");
+            return;
+        }
+
+        File directorio = new File(args[0]);
+
+        if (directorio.exists() && directorio.isDirectory()) {
+
+            String[] contenido = directorio.list();
+
+            if (contenido != null && contenido.length > 0) {
+                System.out.println("Contenido del directorio '" + args[0] + "':");
+                for (String nombre : contenido) {
+                    System.out.println("- " + nombre);
+                }
+            } else {
+                System.out.println("El directorio está vacío.");
+            }
+        } else {
+            System.out.println("La ruta proporcionada no existe o no es un directorio válido.");
+        }
     }
 }
