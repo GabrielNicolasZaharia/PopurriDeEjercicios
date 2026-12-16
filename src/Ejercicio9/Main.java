@@ -1,4 +1,4 @@
-package Ejercicio9Mario;
+package Ejercicio9;
 
 import java.io.File;
 
